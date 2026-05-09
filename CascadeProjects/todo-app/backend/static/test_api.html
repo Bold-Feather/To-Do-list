@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>API Test</title>
+</head>
+<body>
+    <h1>API Test Page</h1>
+    <button onclick="testAPI()">Test Tasks API</button>
+    <div id="result"></div>
+    
+    <script>
+        async function testAPI() {
+            try {
+                console.log('Testing API...');
+                const response = await fetch('/api/tasks');
+                console.log('Response status:', response.status);
+                console.log('Response ok:', response.ok);
+                
+                if (response.ok) {
+                    const tasks = await response.json();
+                    console.log('Tasks:', tasks);
+                    document.getElementById('result').innerHTML = `
+                        <h2>Success! Found ${tasks.length} tasks:</h2>
+                        <pre>${JSON.stringify(tasks, null, 2)}</pre>
+                    `;
+                } else {
+                    const errorText = await response.text();
+                    console.error('API Error:', errorText);
+                    document.getElementById('result').innerHTML = `
+                        <h2>Error: ${response.status}</h2>
+                        <pre>${errorText}</pre>
+                    `;
+                }
+            } catch (error) {
+                console.error('Fetch Error:', error);
+                document.getElementById('result').innerHTML = `
+                    <h2>Fetch Error:</h2>
+                    <pre>${error.message}</pre>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo App - Full-Stack Application</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <div class="container mx-auto px-4 py-8">
+        <div class="max-w-4xl mx-auto">
+            <!-- Header -->
+            <div class="text-center mb-12">
+                <h1 class="text-4xl font-bold text-gray-900 mb-4">Todo App</h1>
+                <p class="text-xl text-gray-600 mb-2">Full-Stack Multi-User To-Do Application</p>
+                <div class="flex justify-center space-x-4 text-sm text-gray-500">
+                    <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full">Python Flask</span>
+                    <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full">MySQL</span>
+                    <span class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full">Tailwind CSS</span>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="bg-white rounded-lg shadow-lg p-8 mb-8">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6">🚀 About This Application</h2>
+                <p class="text-gray-700 mb-6">
+                    This is a comprehensive full-stack todo application with user authentication, task management, and priority-based sorting. 
+                    It's built with Python Flask backend and MySQL database, featuring a modern responsive frontend.
+                </p>
+
+                <h3 class="text-xl font-semibold text-gray-900 mb-4">✨ Key Features</h3>
+                <ul class="list-disc list-inside text-gray-700 space-y-2 mb-6">
+                    <li><strong>User Authentication:</strong> Secure login/signup system with bcrypt password hashing</li>
+                    <li><strong>Task Management:</strong> Add, view, update, and delete personal tasks</li>
+                    <li><strong>Priority Levels:</strong> High, Medium, Low with color coding</li>
+                    <li><strong>Due Dates:</strong> Date/time tracking for each task</li>
+                    <li><strong>Automatic Sorting:</strong> Priority first, then due date</li>
+                    <li><strong>Multi-User:</strong> Each user has private task lists</li>
+                    <li><strong>Activity Logging:</strong> Track all task changes and user actions</li>
+                </ul>
+
+                <h3 class="text-xl font-semibold text-gray-900 mb-4">🛠️ Technology Stack</h3>
+                <div class="grid md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <h4 class="font-semibold text-gray-800 mb-2">Backend</h4>
+                        <ul class="text-gray-700 space-y-1">
+                            <li>• Python 3.7+</li>
+                            <li>• Flask Framework</li>
+                            <li>• Flask-Login (Authentication)</li>
+                            <li>• Flask-SQLAlchemy (ORM)</li>
+                            <li>• MySQL Database</li>
+                            <li>• bcrypt (Password Hashing)</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-gray-800 mb-2">Frontend</h4>
+                        <ul class="text-gray-700 space-y-1">
+                            <li>• HTML5</li>
+                            <li>• Tailwind CSS</li>
+                            <li>• JavaScript (ES6+)</li>
+                            <li>• Responsive Design</li>
+                            <li>• Modern UI Components</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Setup Instructions -->
+            <div class="bg-white rounded-lg shadow-lg p-8 mb-8">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6">📋 Setup & Installation</h2>
+                
+                <div class="mb-6">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3">Prerequisites</h3>
+                    <ul class="list-disc list-inside text-gray-700 space-y-1">
+                        <li>Python 3.7 or higher</li>
+                        <li>MySQL Server</li>
+                        <li>pip package manager</li>
+                    </ul>
+                </div>
+
+                <div class="mb-6">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3">1. Database Setup</h3>
+                    <div class="bg-gray-100 rounded p-4 font-mono text-sm">
+                        <code>mysql -u root -p<br>source database/schema.sql</code>
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3">2. Backend Configuration</h3>
+                    <div class="bg-gray-100 rounded p-4 font-mono text-sm">
+                        <code>cd backend<br>pip install -r requirements.txt<br>cp .env.example .env<br># Edit .env with your database credentials</code>
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3">3. Run Application</h3>
+                    <div class="bg-gray-100 rounded p-4 font-mono text-sm">
+                        <code>python app.py</code>
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3">4. Access Application</h3>
+                    <ul class="list-disc list-inside text-gray-700 space-y-1">
+                        <li>URL: <code>http://localhost:5000</code></li>
+                        <li>Default user: <code>testuser</code> / <code>password123</code></li>
+                        <li>Or create a new account</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- API Documentation -->
+            <div class="bg-white rounded-lg shadow-lg p-8 mb-8">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6">📚 API Endpoints</h2>
+                <div class="space-y-4">
+                    <div class="border-l-4 border-blue-500 pl-4">
+                        <code class="text-sm bg-blue-100 px-2 py-1 rounded">GET /api/tasks</code>
+                        <p class="text-gray-700 mt-1">Get all tasks for current user</p>
+                    </div>
+                    <div class="border-l-4 border-green-500 pl-4">
+                        <code class="text-sm bg-green-100 px-2 py-1 rounded">POST /api/tasks</code>
+                        <p class="text-gray-700 mt-1">Create new task</p>
+                    </div>
+                    <div class="border-l-4 border-yellow-500 pl-4">
+                        <code class="text-sm bg-yellow-100 px-2 py-1 rounded">PUT /api/tasks/&lt;id&gt;</code>
+                        <p class="text-gray-700 mt-1">Update existing task</p>
+                    </div>
+                    <div class="border-l-4 border-red-500 pl-4">
+                        <code class="text-sm bg-red-100 px-2 py-1 rounded">DELETE /api/tasks/&lt;id&gt;</code>
+                        <p class="text-gray-700 mt-1">Delete task</p>
+                    </div>
+                    <div class="border-l-4 border-purple-500 pl-4">
+                        <code class="text-sm bg-purple-100 px-2 py-1 rounded">GET /api/activities</code>
+                        <p class="text-gray-700 mt-1">Get user activity log</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Important Note -->
+            <div class="bg-yellow-50 border-l-4 border-yellow-400 p-6 rounded-lg">
+                <h3 class="text-lg font-semibold text-yellow-800 mb-2">⚠️ Important Note</h3>
+                <p class="text-yellow-700">
+                    This is a <strong>backend application</strong> that requires a server to run. 
+                    GitHub Pages only serves static files, so you cannot run the full application directly on GitHub Pages. 
+                    To deploy this application, you'll need a hosting service that supports Python applications 
+                    (like Heroku, DigitalOcean, AWS, or Vercel with serverless functions).
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
